@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.FabricUtil;
 import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfig;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
-import org.spongepowered.asm.mixin.injection.struct.InjectionInfo;
 import org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException;
 import org.spongepowered.asm.mixin.transformer.ClassInfo;
 import java.util.Optional;
@@ -36,8 +35,8 @@ public class MixinConflictHelper implements PreLaunchEntrypoint {
             Throwable throwable = th;
             while (throwable != null) {
                 if (throwable instanceof InvalidInjectionException injectionException) {
-                    if (injectionException.getContext() instanceof InjectionInfo injectionInfo) {
-                        var classInfo = ClassInfo.fromCache(injectionInfo.getMixin().getTargetClassRef());
+                    if (injectionException.getContext() != null) {
+                        var classInfo = ClassInfo.fromCache(injectionException.getContext().getMixin().getTargetClassRef());
                         var mixinsField = ClassInfo.class.getDeclaredField("mixins");
                         mixinsField.setAccessible(true);
                         Set<IMixinInfo> mixins = (Set<IMixinInfo>) mixinsField.get(classInfo);

@@ -20,11 +20,15 @@ public class ConflictErrorHandler implements IMixinErrorHandler {
         var mod2 = MixinConflictHelper.walkExceptionCauseForMerger(th);
 
         if (mod1.isPresent() && mod2.isPresent()) {
-            if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
+            MixinConflictHelper.LOGGER.error("{} tried to inject into code already modified by {}",
+                    mod1.get().getMetadata().getName(), mod2.get().getMetadata().getName());
+            if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT
+                    && !Boolean.getBoolean("mixinconflicthelper.disablePopup")) {
                 try {
                     SwingPopups.showConflict(mod1.get(), mod2.get(), th);
                 } catch (Exception e) {
-                    throw new RuntimeException(e);
+                    MixinConflictHelper.LOGGER.warn("Could not display the conflict popup", e);
+                    throw new MixinConflictException(String.format("%s tried to inject into code already modified by %s", mod1.get().getMetadata().getName(), mod2.get().getMetadata().getName()), th);
                 }
             }
             else

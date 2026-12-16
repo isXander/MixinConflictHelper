@@ -1,0 +1,13 @@
+{
+    "id":  "mch-test-injector",
+    "version":  "1.0.0",
+    "contact":  {
+                    "sources":  "https://example.invalid/source",
+                    "issues":  "https://example.invalid/issues"
+                },
+    "mixins":  [
+                   "injector.mixins.json"
+               ],
+    "name":  "Injector Fixture",
+    "schemaVersion":  1
+}

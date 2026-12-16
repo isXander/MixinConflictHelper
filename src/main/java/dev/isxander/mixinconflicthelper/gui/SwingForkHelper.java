@@ -42,6 +42,7 @@ public class SwingForkHelper {
                 .redirectOutput(ProcessBuilder.Redirect.INHERIT)
                 .redirectError(ProcessBuilder.Redirect.INHERIT)
                 .start();
+        System.out.println("Mixin Conflict Helper: launched Swing child JVM");
 
         try (var os = new DataOutputStream(process.getOutputStream())) {
             mod1.writeTo(os);
@@ -59,12 +60,14 @@ public class SwingForkHelper {
         var mod2 = Mod.fromDataInputStream(is);
         var issueTemplate = is.readUTF();
 
+        if (GraphicsEnvironment.isHeadless()) {
+            System.err.println("Mixin Conflict Helper: child display is headless");
+            System.exit(2);
+            return;
+        }
+
         SwingUtilities.invokeAndWait(() -> {
             try {
-                if (GraphicsEnvironment.isHeadless()) {
-                    throw new HeadlessException();
-                }
-
                 System.setProperty("apple.awt.application.appearance", "system");
                 System.setProperty("apple.awt.application.name", "Mixin Conflict Helper");
 
