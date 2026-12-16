@@ -1,0 +1,8 @@
+{
+    "mixins":  [
+                   "InjectMixin"
+               ],
+    "package":  "dev.isxander.mixinconflicthelper.test.injector",
+    "compatibilityLevel":  "JAVA_25",
+    "required":  true
+}

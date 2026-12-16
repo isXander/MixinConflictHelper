@@ -1,0 +1,8 @@
+{
+    "mixins":  [
+                   "OverwriteMixin"
+               ],
+    "package":  "dev.isxander.mixinconflicthelper.test.overwriter",
+    "compatibilityLevel":  "JAVA_25",
+    "required":  true
+}

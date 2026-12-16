@@ -1,0 +1,13 @@
+{
+    "id":  "mch-test-overwriter",
+    "version":  "1.0.0",
+    "contact":  {
+                    "sources":  "https://example.invalid/source",
+                    "issues":  "https://example.invalid/issues"
+                },
+    "mixins":  [
+                   "overwriter.mixins.json"
+               ],
+    "name":  "Overwriter Fixture",
+    "schemaVersion":  1
+}
